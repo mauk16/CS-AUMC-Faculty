@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty of Computing — AUMC · Immersive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #111D4A;
+      --navy-mid:   #1B2A6B;
+      --navy-hi:    #2A3990;
+      --teal:       #0E9AAA;
+      --teal-glow:  #14C6D8;
+      --gold:       #F0A500;
+      --surface:    rgba(255,255,255,0.06);
+      --border:     rgba(255,255,255,0.1);
+
+      --cs-color:   #4A7AFF;
+      --cys-color:  #FF4A6E;
+      --se-color:   #00C9A7;
+      --ds-color:   #A855F7;
+      --ai-color:   #FF8A00;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+
+    /* ─── FIXED NAV ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(17,29,74,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(0px);
+      transition: backdrop-filter 0.4s, background 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(17,29,74,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none;
+    }
+    .nav-logo img { height: 38px; filter: brightness(0) invert(1); }
+    .nav-logo-text strong {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; color: #fff; font-weight: 800;
+    }
+    .nav-logo-text span { font-size: 0.65rem; color: rgba(255,255,255,0.5); display: block; letter-spacing: 0.06em; }
+
+    .nav-pills {
+      display: flex; gap: 0.4rem;
+    }
+    .nav-pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .nav-pill.active { border-color: var(--teal); color: var(--teal-glow); }
+
+    /* ─── CANVAS STARS ─── */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── HERO SECTION ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(42,57,144,0.5) 0%, transparent 70%); top: -100px; left: -100px; animation: orbDrift 12s ease-in-out infinite; }
+    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(14,154,170,0.25) 0%, transparent 70%); bottom: 0; right: -50px; animation: orbDrift 15s ease-in-out infinite reverse; }
+    .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(74,122,255,0.2) 0%, transparent 70%); top: 40%; left: 50%; transform: translate(-50%,-50%); animation: orbPulse 8s ease-in-out infinite; }
+
+    @keyframes orbDrift {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(40px,30px) scale(1.05); }
+      66%      { transform: translate(-20px,40px) scale(0.95); }
+    }
+    @keyframes orbPulse {
+      0%,100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+      50%      { opacity: 0.8; transform: translate(-50%,-50%) scale(1.15); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--teal-glow);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 0.3s ease both;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 0.5s ease both;
+    }
+    .hero h1 .line-1 { display: block; color: #fff; }
+    .hero h1 .line-2 {
+      display: block;
+      background: linear-gradient(135deg, var(--teal-glow) 0%, var(--cs-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      max-width: 500px;
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 0.7s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 0.9s ease both;
+    }
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--cs-color) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(14,154,170,0.4); }
+
+    .hero-stat-row {
+      display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s 1.1s ease both;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem; font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, var(--teal-glow) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-stat span { font-size: 0.75rem; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeSlideUp 0.8s 1.5s ease both;
+      color: rgba(255,255,255,0.3); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .scroll-cue-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--teal)); animation: scrollLine 1.8s ease-in-out infinite; }
+    @keyframes scrollLine { 0%,100% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); } }
+
+    /* ─── PROGRAM SECTIONS ─── */
+    .programs-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    .prog-section {
+      position: relative;
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+
+    .prog-section-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.1) 40px,
+        rgba(255,255,255,0.1) 41px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.1) 40px,
+        rgba(255,255,255,0.1) 41px
+      );
+    }
+
+    .prog-section-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      opacity: 0.12;
+    }
+
+    .prog-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    /* floating section label */
+    .prog-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .prog-label-wrap.in-view { opacity: 1; transform: translateX(0); }
+
+    .prog-label-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--prog-color, var(--teal)), transparent);
+    }
+    .prog-label-badge {
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      border: 1px solid var(--prog-color, var(--teal));
+      color: var(--prog-color, var(--teal));
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .prog-label-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      font-weight: 700;
+    }
+    .prog-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .prog-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s 0.15s, transform 0.7s 0.15s;
+    }
+    .prog-title.in-view { opacity: 1; transform: translateY(0); }
+    .prog-count-tag {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      white-space: nowrap;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ─── 3D CARD TRACK ─── */
+    .card-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .fcard {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+    }
+    .fcard.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .fcard:hover {
+      transform: translateY(-10px) scale(1.03) rotateX(2deg);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px var(--prog-glow, rgba(14,154,170,0.2));
+      border-color: var(--prog-color, var(--teal));
+      z-index: 10;
+    }
+
+    .fcard-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s;
+      filter: saturate(0.85) brightness(0.9);
+    }
+    .fcard:hover .fcard-img { transform: scale(1.08); filter: saturate(1) brightness(1); }
+
+    .fcard-gradient {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 75%;
+      background: linear-gradient(to top, rgba(10,14,40,0.97) 0%, rgba(10,14,40,0.5) 60%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .fcard-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem;
+    }
+    .fcard-role {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--prog-color, var(--teal));
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+    .fcard-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    /* hover detail popup */
+    .fcard-detail {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(17,29,74,0.96) 0%, rgba(10,14,40,0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.3s, transform 0.3s;
+      border-radius: 20px;
+      gap: 0.6rem;
+    }
+    .fcard:hover .fcard-detail { opacity: 1; transform: scale(1); }
+
+    .fcard-detail-img {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2.5px solid var(--prog-color, var(--teal));
+      box-shadow: 0 0 20px var(--prog-glow, rgba(14,154,170,0.4));
+    }
+    .fcard-detail-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .fcard-detail-role {
+      font-size: 0.72rem;
+      color: var(--prog-color, var(--teal));
+      font-weight: 600;
+    }
+    .fcard-detail-prog {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+    .fcard-detail-link {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--prog-color, var(--teal));
+      color: var(--prog-color, var(--teal));
+      font-size: 0.7rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .fcard-detail-link:hover { background: var(--prog-color, var(--teal)); color: #fff; }
+
+    /* self highlight */
+    .fcard.self-card {
+      border-color: var(--teal) !important;
+      box-shadow: 0 0 0 1px var(--teal), 0 0 25px rgba(14,154,170,0.25);
+    }
+    .self-badge {
+      position: absolute;
+      top: 0.6rem; left: 0.6rem;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+      margin: 0 2.5rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.78rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer a { color: var(--teal-glow); text-decoration: none; }
+
+    /* ─── KEYFRAMES ─── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── TRANSITIONS FOR STAGGER ─── */
+    .fcard:nth-child(1)  { transition-delay: 0ms; }
+    .fcard:nth-child(2)  { transition-delay: 60ms; }
+    .fcard:nth-child(3)  { transition-delay: 120ms; }
+    .fcard:nth-child(4)  { transition-delay: 180ms; }
+    .fcard:nth-child(5)  { transition-delay: 240ms; }
+    .fcard:nth-child(6)  { transition-delay: 300ms; }
+    .fcard:nth-child(7)  { transition-delay: 360ms; }
+    .fcard:nth-child(8)  { transition-delay: 420ms; }
+    .fcard:nth-child(9)  { transition-delay: 480ms; }
+    .fcard:nth-child(10) { transition-delay: 540ms; }
+    .fcard:nth-child(11) { transition-delay: 600ms; }
+    .fcard:nth-child(12) { transition-delay: 660ms; }
+    .fcard:nth-child(13) { transition-delay: 720ms; }
+
+    @media (max-width: 700px) {
+      .nav-pills { display: none; }
+      .hero h1 { font-size: 3rem; }
+      .prog-inner { padding: 0 1.25rem; }
+      .card-track { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STARFIELD CANVAS -->
+<canvas id="starfield"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a href="https://aumc.edu.pk" class="nav-logo">
+    <img src="https://aumc.edu.pk/img/logo.png" alt="AUMC" onerror="this.style.display='none'" />
+    <div class="nav-logo-text">
+      <strong>AUMC</strong>
+      <span>Air University Multan Campus</span>
+    </div>
+  </a>
+  <div class="nav-pills" id="navPills">
+    <button class="nav-pill active" data-target="hero">Overview</button>
+    <button class="nav-pill" data-target="sec-cs">CS</button>
+    <button class="nav-pill" data-target="sec-cys">CYS</button>
+    <button class="nav-pill" data-target="sec-se">SE</button>
+    <button class="nav-pill" data-target="sec-ds">DS</button>
+    <button class="nav-pill" data-target="sec-ai">AI</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-orb orb-1"></div>
+  <div class="hero-bg-orb orb-2"></div>
+  <div class="hero-bg-orb orb-3"></div>
+
+  <p class="hero-eyebrow">Department of Computer Science · AUMC</p>
+  <h1>
+    <span class="line-1">The Minds</span>
+    <span class="line-2">Behind The Code</span>
+  </h1>
+  <p class="hero-desc">37 faculty members across 5 programs, building Pakistan's next wave of computing talent.</p>
+  <div class="hero-cta">
+    <a href="#sec-cs" class="btn-primary">Explore Faculty ↓</a>
+  </div>
+  <div class="hero-stat-row">
+    <div class="hero-stat"><strong>37</strong><span>Faculty</span></div>
+    <div class="hero-stat"><strong>5</strong><span>Programs</span></div>
+    <div class="hero-stat"><strong>4</strong><span>Drs &amp; Chairs</span></div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-cue-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- PROGRAMS WRAPPER -->
+<div class="programs-wrapper" id="programsWrapper"></div>
+
+<footer>
+  <p>© 2025 Air University Multan Campus &nbsp;·&nbsp; <a href="https://aumc.edu.pk">aumc.edu.pk</a> &nbsp;·&nbsp; Computing Faculty</p>
+</footer>
+
+<script>
+/* ────── DATA ────── */
+const PROGRAMS = [
+  {
+    id: "cs", num: "01",
+    label: "BS Computer Science",
+    color: "#4A7AFF", glow: "rgba(74,122,255,0.25)",
+    faculty: [
+      { name: "Dr. Muhammad Sanaullah",   role: "Associate Professor",    img: "https://aumc.edu.pk/img/advisor/drsanaullah.webp",        link: "https://aumc.edu.pk/computer_science/dr-sanaullah" },
+      { name: "Dr. M Mateen",             role: "Assistant Professor",    img: "https://aumc.edu.pk/img/advisor/DrM.Mateen.jpeg",          link: "https://aumc.edu.pk/computer_science/dr-mateen" },
+      { name: "Ms. Aatka Ali",            role: "Lecturer",               img: "https://aumc.edu.pk/img/team/missatka.jpeg",               link: "https://aumc.edu.pk/computer_science/ms-atka" },
+      { name: "Mr. Mughees Ahmad",        role: "Lecturer",               img: "https://aumc.edu.pk/files/Mughees.webp",                   link: "https://aumc.edu.pk/computer_science/mughees-ahmad" },
+      { name: "Ms. Mamoona Rafique",      role: "Lecturer",               img: "https://aumc.edu.pk/img/team/mamoonarafiq.jpg",            link: "https://aumc.edu.pk/computer_science/ms-mamoona" },
+      { name: "Mr. Muhammad Kashif",      role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/mkashif.webp",             link: "https://aumc.edu.pk/computer_science/m-kashif" },
+      { name: "Mr. Muhammad Faisal Idrees", role: "Lecturer",             img: "https://aumc.edu.pk/img/team/faisal.jpg",                  link: "https://aumc.edu.pk/computer_science/m-faisal" },
+      { name: "Mr. M. Rashaf Jamil Khan", role: "Lecturer",               img: "https://aumc.edu.pk/img/team/rashaf.jpg",                  link: "https://aumc.edu.pk/computer_science/rashaf" },
+      { name: "Mr. Abdul Ghani",          role: "Lecturer",               img: "https://aumc.edu.pk/img/team/abdulghani.jpg",              link: "https://aumc.edu.pk/computer_science/abdul-ghani" },
+      { name: "Mr. Asad Ullah",           role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/asadullahkhalid.webp",     link: "https://aumc.edu.pk/computer_science/asadullah", self: true },
+      { name: "Ms. Fatima Yousaf",        role: "Lecturer",               img: "https://aumc.edu.pk/img/team/fatimayousaf.jpg",            link: "https://aumc.edu.pk/computer_science/fatima-yousaf" },
+      { name: "Mr. Muhammad Fuzail",      role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/fuzail.jpeg",              link: "https://aumc.edu.pk/computer_science/m-fuzail" },
+      { name: "Engr. Fawad Ul Haq",       role: "Demonstrator",           img: "https://aumc.edu.pk/img/team/fawadulhaq.jpg",              link: "https://aumc.edu.pk/computer_science/fawad" },
+    ]
+  },
+  {
+    id: "cys", num: "02",
+    label: "BS Cyber Security",
+    color: "#FF4A6E", glow: "rgba(255,74,110,0.25)",
+    faculty: [
+      { name: "Dr. Ayesha Afzal",         role: "Chair & Asst. Professor", img: "https://aumc.edu.pk/img/advisor/ayeshaafzal.webp",        link: "https://aumc.edu.pk/dr-ayesha-afzal" },
+      { name: "Dr. Syed M Awais",         role: "Assistant Professor",    img: "https://aumc.edu.pk/img/advisor/DrAwaisAU.png",            link: "https://aumc.edu.pk/computer_science/syed-awais" },
+      { name: "Mr. Naveed Abbas",         role: "Lecturer",               img: "https://aumc.edu.pk/img/team/naveed.jpg",                  link: "https://aumc.edu.pk/computer_science/naveed-abbas" },
+      { name: "Mr. Muhammad Azam",        role: "Lecturer",               img: "https://aumc.edu.pk/img/team/azam.jpg",                    link: "https://aumc.edu.pk/computer_science/muhammad-azam" },
+      { name: "Mr. Muhammad Zubair",      role: "Lecturer",               img: "https://aumc.edu.pk/img/team/mrzubair.jpeg",               link: "https://aumc.edu.pk/computer_science/zubair" },
+      { name: "Mr. Babar Ahmad",          role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/babarahmad.webp",          link: "https://aumc.edu.pk/computer_science/babar-ahmad" },
+      { name: "Ms. Anum Aftab",           role: "Lecturer",               img: "https://aumc.edu.pk/img/team/anumaftab.jpg",               link: "https://aumc.edu.pk/computer_science/anum-aftab" },
+      { name: "Mr. Tahir Khalil",         role: "Lecturer",               img: "https://aumc.edu.pk/img/team/tahirkhalil.jpg",             link: "https://aumc.edu.pk/computer_science/tahir-khalil" },
+      { name: "Mr. Syed Atta ur Rehman",  role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/atta.jpg",                 link: "https://aumc.edu.pk/computer_science/syed-atta" },
+      { name: "Ms. Mahnoor",              role: "Demonstrator",           img: "https://aumc.edu.pk/img/advisor/mahnoor.jpg",              link: "https://aumc.edu.pk/computer_science/ms-mahnoor" },
+      { name: "Mr. Hafiz Humza",          role: "Lecturer (Study Leave)", img: "https://aumc.edu.pk/img/advisor/humza.webp",               link: "https://aumc.edu.pk/computer_science/hafiz-humza" },
+      { name: "Abdul Qadeer Mudasar",     role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/AbdulQadeer.jpg",          link: "https://aumc.edu.pk/computer_science/abdulqadeermudasar" },
+    ]
+  },
+  {
+    id: "se", num: "03",
+    label: "BS Software Engineering",
+    color: "#00C9A7", glow: "rgba(0,201,167,0.25)",
+    faculty: [
+      { name: "Dr. Kaleem Razzaq Malik",  role: "Associate Professor",    img: "https://aumc.edu.pk/img/advisor/drkaleem.webp",            link: "https://aumc.edu.pk/computer_science/dr-kaleem" },
+      { name: "Mr. Syed Burhan ud din Tahir", role: "Lecturer",           img: "https://aumc.edu.pk/files/syedburhanudin.webp",            link: "https://aumc.edu.pk/computer_science/syed-burhanudin" },
+      { name: "Mr. Saad Ur Rehman",       role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/saadrehman.webp",          link: "https://aumc.edu.pk/computer_science/saad-rehman" },
+      { name: "Mr. Ubaid Bin Zafar",      role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/ubaid.webp",               link: "https://aumc.edu.pk/computer_science/ubaid-zafar" },
+      { name: "Mr. Hafiz Muhammad Anas Ali", role: "Lecturer",            img: "https://aumc.edu.pk/img/advisor/hafizanas.webp",           link: "https://aumc.edu.pk/computer_science/hafiz-anas" },
+      { name: "Mr. Saqib Imran",          role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/saqibimran.jpg",           link: "https://aumc.edu.pk/computer_science/saqib-imran" },
+      { name: "Mr. Syed Irfan Naqvi",     role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/syedirfan.webp",           link: "https://aumc.edu.pk/computer_science/syed-irfan" },
+      { name: "Engr. Muhammad Haseeb Nasir", role: "Lecturer",            img: "https://aumc.edu.pk/img/advisor/EngrMuhammadHaseebNasir.jpg", link: "https://aumc.edu.pk/computer_science/haseebnasir" },
+    ]
+  },
+  {
+    id: "ds", num: "04",
+    label: "BS Data Science",
+    color: "#A855F7", glow: "rgba(168,85,247,0.25)",
+    faculty: [
+      { name: "Dr. Ahmad Naeem",          role: "Assistant Professor",    img: "https://aumc.edu.pk/img/advisor/DrAhmadNaeem.jpeg",        link: "https://aumc.edu.pk/computer_science/ahmad-naeem" },
+      { name: "Mr. Faiz Rasool",          role: "Lecturer",               img: "https://aumc.edu.pk/img/team/faizrasool.jpg",              link: "https://aumc.edu.pk/computer_science/faiz-rasool" },
+    ]
+  },
+  {
+    id: "ai", num: "05",
+    label: "BS Artificial Intelligence",
+    color: "#FF8A00", glow: "rgba(255,138,0,0.25)",
+    faculty: [
+      { name: "Dr. Muhammad Sajid",       role: "Assistant Professor",    img: "https://aumc.edu.pk/img/advisor/Sajid.webp",               link: "https://aumc.edu.pk/computer_science/m-sajid" },
+      { name: "Mr. Hafiz M Mueez Amin",   role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/hafizmueez.jpg",           link: "https://aumc.edu.pk/computer_science/hafiz-mueez" },
+    ]
+  },
+];
+
+/* ────── BUILD DOM ────── */
+const wrapper = document.getElementById('programsWrapper');
+
+PROGRAMS.forEach((prog, pi) => {
+  const sec = document.createElement('section');
+  sec.className = 'prog-section';
+  sec.id = `sec-${prog.id}`;
+
+  sec.innerHTML = `
+    <div class="prog-section-bg"></div>
+    <div class="prog-section-glow" style="background:radial-gradient(circle,${prog.color} 0%,transparent 70%); ${pi%2===0?'right:-150px;top:50%;transform:translateY(-50%)':'left:-150px;top:50%;transform:translateY(-50%)'}"></div>
+    <div class="prog-inner">
+      <div class="prog-label-wrap js-reveal">
+        <span class="prog-label-num">${prog.num}</span>
+        <span class="prog-label-line" style="--prog-color:${prog.color}"></span>
+        <span class="prog-label-badge" style="--prog-color:${prog.color}">${prog.id.toUpperCase()}</span>
+      </div>
+      <div class="prog-title-row">
+        <h2 class="prog-title js-reveal" style="color:${prog.color}">${prog.label}</h2>
+        <span class="prog-count-tag">${prog.faculty.length} members</span>
+      </div>
+      <div class="card-track">
+        ${prog.faculty.map(f => `
+          <div class="fcard ${f.self ? 'self-card' : ''}" style="--prog-color:${prog.color};--prog-glow:${prog.glow}">
+            ${f.self ? '<span class="self-badge">You!</span>' : ''}
+            <img class="fcard-img" src="${f.img}" alt="${f.name}" loading="lazy"
+                 onerror="this.src='https://placehold.co/240x200/111d4a/4A7AFF?text=Photo'" />
+            <div class="fcard-gradient"></div>
+            <div class="fcard-body">
+              <div class="fcard-role" style="color:${prog.color}">${f.role}</div>
+              <div class="fcard-name">${f.name}</div>
+            </div>
+            <div class="fcard-detail">
+              <img class="fcard-detail-img" src="${f.img}" alt="${f.name}" style="border-color:${prog.color};box-shadow:0 0 20px ${prog.glow}"
+                   onerror="this.src='https://placehold.co/72x72/111d4a/4A7AFF?text=FM'" />
+              <div class="fcard-detail-name">${f.name}</div>
+              <div class="fcard-detail-role" style="color:${prog.color}">${f.role}</div>
+              <div class="fcard-detail-prog">${prog.label}</div>
+              <a class="fcard-detail-link" href="${f.link}" target="_blank" style="border-color:${prog.color};color:${prog.color}">View Profile →</a>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+  wrapper.appendChild(sec);
+
+  if (pi < PROGRAMS.length - 1) {
+    const div = document.createElement('div');
+    div.className = 'section-divider';
+    wrapper.appendChild(div);
+  }
+});
+
+/* ────── STARFIELD ────── */
+(function() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 160; i++) {
+    stars.push({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.2 + 0.2,
+      o: Math.random() * 0.6 + 0.1,
+      speed: Math.random() * 0.00015 + 0.00005,
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    t += 0.008;
+    stars.forEach(s => {
+      const alpha = s.o * (0.7 + 0.3 * Math.sin(t + s.twinkle));
+      ctx.beginPath();
+      ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(200,220,255,${alpha})`;
+      ctx.fill();
+      s.y += s.speed;
+      if (s.y > 1) { s.y = 0; s.x = Math.random(); }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ────── SCROLL OBSERVER ────── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Reveal label-wraps and titles
+      if (entry.target.classList.contains('js-reveal')) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+      // Reveal all fcards in a section
+      if (entry.target.classList.contains('prog-section')) {
+        const cards = entry.target.querySelectorAll('.fcard');
+        cards.forEach((c, i) => {
+          setTimeout(() => c.classList.add('in-view'), i * 60);
+        });
+        const reveals = entry.target.querySelectorAll('.js-reveal');
+        reveals.forEach(r => r.classList.add('in-view'));
+        io.unobserve(entry.target);
+      }
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.prog-section').forEach(s => io.observe(s));
+document.querySelectorAll('.js-reveal').forEach(s => io.observe(s));
+
+/* ────── NAV SCROLL ────── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  // Update active pill
+  const sections = ['hero', 'sec-cs', 'sec-cys', 'sec-se', 'sec-ds', 'sec-ai'];
+  let active = 'hero';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) active = id;
+  });
+  document.querySelectorAll('.nav-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.target === active || (active === 'hero' && p.dataset.target === 'hero'));
+  });
+}, { passive: true });
+
+/* ────── NAV PILL CLICK ────── */
+document.querySelectorAll('.nav-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* ────── 3D TILT on hover ────── */
+document.addEventListener('mousemove', e => {
+  const card = e.target.closest('.fcard');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = (e.clientX - cx) / (rect.width / 2);
+  const dy = (e.clientY - cy) / (rect.height / 2);
+  card.style.transform = `translateY(-10px) scale(1.03) rotateY(${dx * 6}deg) rotateX(${-dy * 4}deg)`;
+});
+document.addEventListener('mouseleave', e => {
+  const card = e.target.closest ? e.target.closest('.fcard') : null;
+  if (card) card.style.transform = '';
+}, true);
+document.querySelectorAll('.fcard').forEach(card => {
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty of Computing — AUMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #1B2A6B;
+      --navy-deep:   #111D4A;
+      --navy-mid:    #2A3990;
+      --teal:        #0E9AAA;
+      --teal-light:  #14C6D8;
+      --gold:        #F0A500;
+      --off-white:   #F4F6FB;
+      --surface:     #FFFFFF;
+      --text-dark:   #111827;
+      --text-muted:  #6B7280;
+      --border:      #E5E9F2;
+
+      --tag-cs:  #2A3990;
+      --tag-cys: #0E4F8A;
+      --tag-se:  #0A6B6B;
+      --tag-ds:  #5B3DB7;
+      --tag-ai:  #C0390A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--navy-deep);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.72rem;
+      padding: 0.45rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .topbar a:hover { color: var(--teal-light); }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .navbar-logo img { height: 42px; object-fit: contain; }
+    .navbar-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .navbar-logo-text strong {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .navbar-logo-text span { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.04em; }
+    .navbar-breadcrumb {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .navbar-breadcrumb a { color: var(--navy-mid); text-decoration: none; }
+    .navbar-breadcrumb a:hover { text-decoration: underline; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 55%, #1A5E8A 100%);
+      color: #fff;
+      padding: 4rem 2rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(14,154,170,0.18) 0%, transparent 65%),
+                  url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--teal-light); }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--teal-light);
+      line-height: 1;
+    }
+    .hero-stat span { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; display: block; }
+
+    /* ── FILTER BAR ── */
+    .filter-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      position: sticky;
+      top: 63px;
+      z-index: 90;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-inner::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      padding: 0.95rem 1.4rem;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .filter-btn:hover { color: var(--navy-mid); }
+    .filter-btn.active { color: var(--navy-mid); border-bottom-color: var(--navy-mid); font-weight: 600; }
+    .filter-btn .count {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.68rem;
+      padding: 0.1rem 0.45rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-btn.active .count { background: var(--navy-mid); color: #fff; border-color: var(--navy-mid); }
+
+    .filter-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 0.2rem;
+    }
+    .dot-all  { background: var(--navy-mid); }
+    .dot-cs   { background: var(--tag-cs); }
+    .dot-cys  { background: var(--tag-cys); }
+    .dot-se   { background: var(--tag-se); }
+    .dot-ds   { background: var(--tag-ds); }
+    .dot-ai   { background: var(--tag-ai); }
+
+    /* ── GRID ── */
+    .grid-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+    .grid-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .grid-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .grid-header p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(27,42,107,0.14);
+      border-color: var(--navy-mid);
+    }
+    .card-image-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dde3f5 0%, #c8d0eb 100%);
+    }
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-image-wrap img { transform: scale(1.06); }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,29,74,0.82) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    .card:hover .card-overlay { opacity: 1; }
+    .card-overlay-text {
+      color: #fff;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+    .card-overlay-text a {
+      display: inline-block;
+      margin-top: 0.4rem;
+      color: var(--teal-light);
+      font-size: 0.72rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .tag-cs  { background: var(--tag-cs); }
+    .tag-cys { background: var(--tag-cys); }
+    .tag-se  { background: var(--tag-se); }
+    .tag-ds  { background: var(--tag-ds); }
+    .tag-ai  { background: var(--tag-ai); }
+
+    .card-body {
+      padding: 1rem 1rem 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-role {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .card-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .card-title {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      line-height: 1.45;
+    }
+
+    /* ── highlight your own card ── */
+    .card.highlight-self {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(14,154,170,0.2);
+    }
+    .card.highlight-self .card-name::after {
+      content: ' ✦';
+      color: var(--teal);
+      font-size: 0.7rem;
+    }
+
+    /* ── PROGRAM SECTIONS ── */
+    .program-section { margin-bottom: 3rem; }
+    .program-section.hidden { display: none; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-heading-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .section-heading h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .section-heading .section-count {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.15rem 0.6rem;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      margin-top: 2rem;
+    }
+    footer a { color: var(--teal-light); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card { animation: fadeUp 0.4s ease both; }
+
+    @media (max-width: 700px) {
+      .hero { padding: 2.5rem 1.25rem 2rem; }
+      .filter-wrap { padding: 0 1rem; }
+      .grid-section { padding: 2rem 1.25rem 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      .topbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Air University Multan Campus &nbsp;|&nbsp; Bahawalpur Road, Multan</span>
+  <span>
+    <a href="tel:0614508500">061-4508500</a> &nbsp;·&nbsp;
+    <a href="mailto:admissions@aumc.edu.pk">admissions@aumc.edu.pk</a>
+  </span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="https://aumc.edu.pk" class="navbar-logo">
+    <img src="https://aumc.edu.pk/img/logo.png" alt="AUMC Logo" onerror="this.style.display='none'" />
+    <div class="navbar-logo-text">
+      <strong>AUMC</strong>
+      <span>Air University Multan Campus</span>
+    </div>
+  </a>
+  <div class="navbar-breadcrumb">
+    <a href="https://aumc.edu.pk">Home</a>
+    <span>/</span>
+    <a href="https://aumc.edu.pk/Computer_Science">CS Department</a>
+    <span>/</span>
+    <span>Faculty</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Department of Computer Science</p>
+    <h1>Meet Our <span>Faculty</span></h1>
+    <p class="hero-sub">Dedicated academics, researchers, and industry practitioners shaping the next generation of computing professionals at AUMC.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>37</strong><span>Faculty Members</span></div>
+      <div class="hero-stat"><strong>5</strong><span>Programs</span></div>
+      <div class="hero-stat"><strong>4</strong><span>Departments</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-wrap">
+  <div class="filter-inner">
+    <button class="filter-btn active" data-filter="all">
+      <span class="filter-dot dot-all"></span> All Faculty
+      <span class="count">37</span>
+    </button>
+    <button class="filter-btn" data-filter="cs">
+      <span class="filter-dot dot-cs"></span> BS Computer Science
+      <span class="count">13</span>
+    </button>
+    <button class="filter-btn" data-filter="cys">
+      <span class="filter-dot dot-cys"></span> BS Cyber Security
+      <span class="count">11</span>
+    </button>
+    <button class="filter-btn" data-filter="se">
+      <span class="filter-dot dot-se"></span> BS Software Eng.
+      <span class="count">7</span>
+    </button>
+    <button class="filter-btn" data-filter="ds">
+      <span class="filter-dot dot-ds"></span> BS Data Science
+      <span class="count">2</span>
+    </button>
+    <button class="filter-btn" data-filter="ai">
+      <span class="filter-dot dot-ai"></span> BS Artificial Intelligence
+      <span class="count">2</span>
+    </button>
+  </div>
+</div>
+
+<!-- GRID -->
+<main class="grid-section">
+  <div class="grid-header">
+    <h2 id="grid-title">All Faculty Members</h2>
+    <p id="grid-sub">Showing all 37 faculty across 5 programs</p>
+  </div>
+  <div id="faculty-container"></div>
+</main>
+
+<footer>
+  <p>© 2025 Air University Multan Campus &nbsp;·&nbsp; <a href="https://aumc.edu.pk">aumc.edu.pk</a> &nbsp;·&nbsp; Faculty of Computing</p>
+</footer>
+
+<script>
+const FACULTY = [
+  // ── BS Computer Science ──
+  { name: "Dr. Muhammad Sanaullah",  role: "Associate Professor",   title: "Program Manager, BS CS", program: "cs",  img: "https://aumc.edu.pk/img/advisor/drsanaullah.webp",      link: "https://aumc.edu.pk/computer_science/dr-sanaullah" },
+  { name: "Dr. M Mateen",           role: "Assistant Professor",    title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/DrM.Mateen.jpeg",        link: "https://aumc.edu.pk/computer_science/dr-mateen" },
+  { name: "Ms. Aatka Ali",          role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/missatka.jpeg",             link: "https://aumc.edu.pk/computer_science/ms-atka" },
+  { name: "Mr. Mughees Ahmad",      role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/files/Mughees.webp",                 link: "https://aumc.edu.pk/computer_science/mughees-ahmad" },
+  { name: "Ms. Mamoona Rafique",    role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/mamoonarafiq.jpg",          link: "https://aumc.edu.pk/computer_science/ms-mamoona" },
+  { name: "Mr. Muhammad Kashif",    role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/mkashif.webp",           link: "https://aumc.edu.pk/computer_science/m-kashif" },
+  { name: "Mr. Muhammad Faisal Idrees", role: "Lecturer",           title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/faisal.jpg",                link: "https://aumc.edu.pk/computer_science/m-faisal" },
+  { name: "Mr. M. Rashaf Jamil Khan", role: "Lecturer",             title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/rashaf.jpg",                link: "https://aumc.edu.pk/computer_science/rashaf" },
+  { name: "Mr. Abdul Ghani",        role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/abdulghani.jpg",            link: "https://aumc.edu.pk/computer_science/abdul-ghani" },
+  { name: "Mr. Asad Ullah",         role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/asadullahkhalid.webp",   link: "https://aumc.edu.pk/computer_science/asadullah", self: true },
+  { name: "Ms. Fatima Yousaf",      role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/fatimayousaf.jpg",          link: "https://aumc.edu.pk/computer_science/fatima-yousaf" },
+  { name: "Mr. Muhammad Fuzail",    role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/fuzail.jpeg",            link: "https://aumc.edu.pk/computer_science/m-fuzail" },
+  { name: "Engr. Fawad Ul Haq",     role: "Demonstrator",           title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/fawadulhaq.jpg",            link: "https://aumc.edu.pk/computer_science/fawad" },
+  // ── BS Cyber Security ──
+  { name: "Dr. Ayesha Afzal",       role: "Chair & Asst. Professor", title: "Program Manager, BS CYS", program: "cys", img: "https://aumc.edu.pk/img/advisor/ayeshaafzal.webp",     link: "https://aumc.edu.pk/dr-ayesha-afzal" },
+  { name: "Dr. Syed M Awais",       role: "Assistant Professor",    title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/advisor/DrAwaisAU.png",          link: "https://aumc.edu.pk/computer_science/syed-awais" },
+  { name: "Mr. Naveed Abbas",       role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/team/naveed.jpg",                link: "https://aumc.edu.pk/computer_science/naveed-abbas" },
+  { name: "Mr. Muhammad Azam",      role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/team/azam.jpg",                  link: "https://aumc.edu.pk/computer_science/muhammad-azam" },
+  { name: "Mr. Muhammad Zubair",    role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/team/mrzubair.jpeg",             link: "https://aumc.edu.pk/computer_science/zubair" },
+  { name: "Mr. Babar Ahmad",        role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/advisor/babarahmad.webp",        link: "https://aumc.edu.pk/computer_science/babar-ahmad" },
+  { name: "Ms. Anum Aftab",         role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/team/anumaftab.jpg",             link: "https://aumc.edu.pk/computer_science/anum-aftab" },
+  { name: "Mr. Tahir Khalil",       role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/team/tahirkhalil.jpg",           link: "https://aumc.edu.pk/computer_science/tahir-khalil" },
+  { name: "Mr. Syed Atta ur Rehman", role: "Lecturer",              title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/advisor/atta.jpg",               link: "https://aumc.edu.pk/computer_science/syed-atta" },
+  { name: "Ms. Mahnoor",            role: "Demonstrator",           title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/advisor/mahnoor.jpg",            link: "https://aumc.edu.pk/computer_science/ms-mahnoor" },
+  { name: "Mr. Hafiz Humza",        role: "Lecturer (Study Leave)", title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/advisor/humza.webp",             link: "https://aumc.edu.pk/computer_science/hafiz-humza" },
+  { name: "Abdul Qadeer Mudasar",   role: "Lecturer",               title: "BS Cyber Security",      program: "cys", img: "https://aumc.edu.pk/img/advisor/AbdulQadeer.jpg",        link: "https://aumc.edu.pk/computer_science/abdulqadeermudasar" },
+  // ── BS Software Engineering ──
+  { name: "Dr. Kaleem Razzaq Malik", role: "Associate Professor",   title: "Program Manager, BS SE", program: "se",  img: "https://aumc.edu.pk/img/advisor/drkaleem.webp",          link: "https://aumc.edu.pk/computer_science/dr-kaleem" },
+  { name: "Mr. Syed Burhan ud din Tahir", role: "Lecturer",         title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/files/syedburhanudin.webp",          link: "https://aumc.edu.pk/computer_science/syed-burhanudin" },
+  { name: "Mr. Saad Ur Rehman",     role: "Lecturer",               title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/img/advisor/saadrehman.webp",        link: "https://aumc.edu.pk/computer_science/saad-rehman" },
+  { name: "Mr. Ubaid Bin Zafar",    role: "Lecturer",               title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/img/advisor/ubaid.webp",             link: "https://aumc.edu.pk/computer_science/ubaid-zafar" },
+  { name: "Mr. Hafiz Muhammad Anas Ali", role: "Lecturer",          title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/img/advisor/hafizanas.webp",         link: "https://aumc.edu.pk/computer_science/hafiz-anas" },
+  { name: "Mr. Saqib Imran",        role: "Lecturer",               title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/img/advisor/saqibimran.jpg",         link: "https://aumc.edu.pk/computer_science/saqib-imran" },
+  { name: "Mr. Syed Irfan Naqvi",   role: "Lecturer",               title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/img/advisor/syedirfan.webp",         link: "https://aumc.edu.pk/computer_science/syed-irfan" },
+  { name: "Engr. Muhammad Haseeb Nasir", role: "Lecturer",          title: "BS Software Eng.",       program: "se",  img: "https://aumc.edu.pk/img/advisor/EngrMuhammadHaseebNasir.jpg", link: "https://aumc.edu.pk/computer_science/haseebnasir" },
+  // ── BS Data Science ──
+  { name: "Dr. Ahmad Naeem",        role: "Assistant Professor",    title: "Program Manager, BS DS", program: "ds",  img: "https://aumc.edu.pk/img/advisor/DrAhmadNaeem.jpeg",      link: "https://aumc.edu.pk/computer_science/ahmad-naeem" },
+  { name: "Mr. Faiz Rasool",        role: "Lecturer",               title: "BS Data Science",        program: "ds",  img: "https://aumc.edu.pk/img/team/faizrasool.jpg",            link: "https://aumc.edu.pk/computer_science/faiz-rasool" },
+  // ── BS Artificial Intelligence ──
+  { name: "Dr. Muhammad Sajid",     role: "Assistant Professor",    title: "BS Artificial Intelligence", program: "ai", img: "https://aumc.edu.pk/img/advisor/Sajid.webp",          link: "https://aumc.edu.pk/computer_science/m-sajid" },
+  { name: "Mr. Hafiz M Mueez Amin", role: "Lecturer",               title: "BS Artificial Intelligence", program: "ai", img: "https://aumc.edu.pk/img/advisor/hafizmueez.jpg",      link: "https://aumc.edu.pk/computer_science/hafiz-mueez" },
+];
+
+const PROGRAMS = {
+  cs:  { label: "BS Computer Science",        color: "var(--tag-cs)",  dotClass: "dot-cs"  },
+  cys: { label: "BS Cyber Security",          color: "var(--tag-cys)", dotClass: "dot-cys" },
+  se:  { label: "BS Software Engineering",    color: "var(--tag-se)",  dotClass: "dot-se"  },
+  ds:  { label: "BS Data Science",            color: "var(--tag-ds)",  dotClass: "dot-ds"  },
+  ai:  { label: "BS Artificial Intelligence", color: "var(--tag-ai)",  dotClass: "dot-ai"  },
+};
+
+let activeFilter = "all";
+
+function cardHTML(f, delay) {
+  const prog = PROGRAMS[f.program];
+  return `
+    <div class="card ${f.self ? 'highlight-self' : ''}" style="animation-delay:${delay}ms"
+         onclick="window.open('${f.link}','_blank')" role="button" tabindex="0">
+      <div class="card-image-wrap">
+        <img src="${f.img}" alt="${f.name}" loading="lazy"
+             onerror="this.src='https://placehold.co/240x200/dde3f5/2A3990?text=Photo'" />
+        <span class="card-tag tag-${f.program}">${f.program.toUpperCase()}</span>
+        <div class="card-overlay">
+          <div class="card-overlay-text">
+            ${f.self ? '<strong style="color:#14C6D8">You know this one! 😄</strong><br>' : ''}
+            ${prog.label}<br>
+            <a href="${f.link}" target="_blank" onclick="event.stopPropagation()">View Profile →</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-role">${f.role}</span>
+        <div class="card-name">${f.name}</div>
+        <div class="card-title">${f.title}</div>
+      </div>
+    </div>`;
+}
+
+function render(filter) {
+  activeFilter = filter;
+  const container = document.getElementById('faculty-container');
+  const titleEl   = document.getElementById('grid-title');
+  const subEl     = document.getElementById('grid-sub');
+
+  // update buttons
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+
+  if (filter === 'all') {
+    titleEl.textContent = 'All Faculty Members';
+    // render by program sections
+    let html = '';
+    Object.entries(PROGRAMS).forEach(([key, prog]) => {
+      const members = FACULTY.filter(f => f.program === key);
+      html += `
+        <div class="program-section">
+          <div class="section-heading">
+            <span class="section-heading-dot" style="background:${prog.color}"></span>
+            <h3>${prog.label}</h3>
+            <span class="section-count">${members.length} members</span>
+          </div>
+          <div class="faculty-grid">
+            ${members.map((f,i) => cardHTML(f, i * 40)).join('')}
+          </div>
+        </div>`;
+    });
+    subEl.textContent = `Showing all ${FACULTY.length} faculty across 5 programs`;
+    container.innerHTML = html;
+  } else {
+    const members = FACULTY.filter(f => f.program === filter);
+    const prog = PROGRAMS[filter];
+    titleEl.textContent = prog.label;
+    subEl.textContent = `${members.length} faculty member${members.length !== 1 ? 's' : ''}`;
+    container.innerHTML = `<div class="faculty-grid">${members.map((f,i) => cardHTML(f, i * 50)).join('')}</div>`;
+  }
+
+  // keyboard accessibility
+  container.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') c.click(); });
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => render(btn.dataset.filter));
+});
+
+render('all');
+</script>
+</body>
+</html>

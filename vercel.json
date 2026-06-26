@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/v1", "destination": "/v1-enhanced.html" },
+    { "source": "/v2", "destination": "/v2-immersive.html" },
+    { "source": "/",  "destination": "/index.html" }
+  ]
+}

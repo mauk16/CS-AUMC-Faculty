@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AUMC Faculty Page — Choose Version</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#111D4A;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;gap:3rem}
+    h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;text-align:center;line-height:1.1}
+    h1 span{color:#14C6D8}
+    p{color:rgba(255,255,255,0.5);text-align:center;max-width:480px;font-size:0.9rem;line-height:1.6}
+    .cards{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+    .vcard{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:2rem;
+      max-width:320px;
+      text-decoration:none;
+      color:#fff;
+      transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+      display:flex;flex-direction:column;gap:0.75rem
+    }
+    .vcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.4);border-color:#14C6D8}
+    .vcard-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:#14C6D8;font-weight:600}
+    .vcard h2{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800}
+    .vcard p{font-size:0.8rem;color:rgba(255,255,255,0.5);text-align:left}
+    .vcard-cta{margin-top:auto;font-size:0.8rem;color:#14C6D8;font-weight:600}
+  </style>
+</head>
+<body>
+  <div>
+    <h1>AUMC Faculty Page<br><span>Redesign Preview</span></h1>
+    <p style="margin-top:0.75rem">Two versions for review — pick one to open.</p>
+  </div>
+  <div class="cards">
+    <a class="vcard" href="/v1-enhanced.html">
+      <span class="vcard-label">Version 1</span>
+      <h2>Enhanced Classic</h2>
+      <p>Same AUMC brand DNA, modernised layout. All-programs view on load, tab filter bar, card hover popups. Clean, professional, easy to maintain.</p>
+      <span class="vcard-cta">Open Version 1 →</span>
+    </a>
+    <a class="vcard" href="/v2-immersive.html">
+      <span class="vcard-label">Version 2</span>
+      <h2>3D Immersive</h2>
+      <p>Dark cinematic experience. Animated starfield, scroll-triggered card reveals, real-time 3D tilt on hover, per-program colour themes.</p>
+      <span class="vcard-cta">Open Version 2 →</span>
+    </a>
+  </div>
+</body>
+</html>
