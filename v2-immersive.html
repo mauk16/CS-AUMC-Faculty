@@ -452,24 +452,6 @@
     }
     .fcard-detail-link:hover { background: var(--prog-color, var(--teal)); color: #fff; }
 
-    /* self highlight */
-    .fcard.self-card {
-      border-color: var(--teal) !important;
-      box-shadow: 0 0 0 1px var(--teal), 0 0 25px rgba(14,154,170,0.25);
-    }
-    .self-badge {
-      position: absolute;
-      top: 0.6rem; left: 0.6rem;
-      background: var(--teal);
-      color: #fff;
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 0.15rem 0.55rem;
-      border-radius: 20px;
-      text-transform: uppercase;
-      z-index: 5;
-    }
 
     /* ─── DIVIDER ─── */
     .section-divider {
@@ -596,7 +578,7 @@ const PROGRAMS = [
       { name: "Mr. Muhammad Faisal Idrees", role: "Lecturer",             img: "https://aumc.edu.pk/img/team/faisal.jpg",                  link: "https://aumc.edu.pk/computer_science/m-faisal" },
       { name: "Mr. M. Rashaf Jamil Khan", role: "Lecturer",               img: "https://aumc.edu.pk/img/team/rashaf.jpg",                  link: "https://aumc.edu.pk/computer_science/rashaf" },
       { name: "Mr. Abdul Ghani",          role: "Lecturer",               img: "https://aumc.edu.pk/img/team/abdulghani.jpg",              link: "https://aumc.edu.pk/computer_science/abdul-ghani" },
-      { name: "Mr. Asad Ullah",           role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/asadullahkhalid.webp",     link: "https://aumc.edu.pk/computer_science/asadullah", self: true },
+      { name: "Mr. Asad Ullah",           role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/asadullahkhalid.webp",     link: "https://aumc.edu.pk/computer_science/asadullah" },
       { name: "Ms. Fatima Yousaf",        role: "Lecturer",               img: "https://aumc.edu.pk/img/team/fatimayousaf.jpg",            link: "https://aumc.edu.pk/computer_science/fatima-yousaf" },
       { name: "Mr. Muhammad Fuzail",      role: "Lecturer",               img: "https://aumc.edu.pk/img/advisor/fuzail.jpeg",              link: "https://aumc.edu.pk/computer_science/m-fuzail" },
       { name: "Engr. Fawad Ul Haq",       role: "Demonstrator",           img: "https://aumc.edu.pk/img/team/fawadulhaq.jpg",              link: "https://aumc.edu.pk/computer_science/fawad" },
@@ -679,8 +661,7 @@ PROGRAMS.forEach((prog, pi) => {
       </div>
       <div class="card-track">
         ${prog.faculty.map(f => `
-          <div class="fcard ${f.self ? 'self-card' : ''}" style="--prog-color:${prog.color};--prog-glow:${prog.glow}">
-            ${f.self ? '<span class="self-badge">You!</span>' : ''}
+          <div class="fcard " style="--prog-color:${prog.color};--prog-glow:${prog.glow}">
             <img class="fcard-img" src="${f.img}" alt="${f.name}" loading="lazy"
                  onerror="this.src='https://placehold.co/240x200/111d4a/4A7AFF?text=Photo'" />
             <div class="fcard-gradient"></div>

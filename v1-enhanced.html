@@ -344,15 +344,6 @@
     }
 
     /* ── highlight your own card ── */
-    .card.highlight-self {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 2px rgba(14,154,170,0.2);
-    }
-    .card.highlight-self .card-name::after {
-      content: ' ✦';
-      color: var(--teal);
-      font-size: 0.7rem;
-    }
 
     /* ── PROGRAM SECTIONS ── */
     .program-section { margin-bottom: 3rem; }
@@ -512,7 +503,7 @@ const FACULTY = [
   { name: "Mr. Muhammad Faisal Idrees", role: "Lecturer",           title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/faisal.jpg",                link: "https://aumc.edu.pk/computer_science/m-faisal" },
   { name: "Mr. M. Rashaf Jamil Khan", role: "Lecturer",             title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/rashaf.jpg",                link: "https://aumc.edu.pk/computer_science/rashaf" },
   { name: "Mr. Abdul Ghani",        role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/abdulghani.jpg",            link: "https://aumc.edu.pk/computer_science/abdul-ghani" },
-  { name: "Mr. Asad Ullah",         role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/asadullahkhalid.webp",   link: "https://aumc.edu.pk/computer_science/asadullah", self: true },
+  { name: "Mr. Asad Ullah",         role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/asadullahkhalid.webp",   link: "https://aumc.edu.pk/computer_science/asadullah" },
   { name: "Ms. Fatima Yousaf",      role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/fatimayousaf.jpg",          link: "https://aumc.edu.pk/computer_science/fatima-yousaf" },
   { name: "Mr. Muhammad Fuzail",    role: "Lecturer",               title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/advisor/fuzail.jpeg",            link: "https://aumc.edu.pk/computer_science/m-fuzail" },
   { name: "Engr. Fawad Ul Haq",     role: "Demonstrator",           title: "BS Computer Science",    program: "cs",  img: "https://aumc.edu.pk/img/team/fawadulhaq.jpg",            link: "https://aumc.edu.pk/computer_science/fawad" },
@@ -559,7 +550,7 @@ let activeFilter = "all";
 function cardHTML(f, delay) {
   const prog = PROGRAMS[f.program];
   return `
-    <div class="card ${f.self ? 'highlight-self' : ''}" style="animation-delay:${delay}ms"
+    <div class="card " style="animation-delay:${delay}ms"
          onclick="window.open('${f.link}','_blank')" role="button" tabindex="0">
       <div class="card-image-wrap">
         <img src="${f.img}" alt="${f.name}" loading="lazy"
@@ -567,7 +558,6 @@ function cardHTML(f, delay) {
         <span class="card-tag tag-${f.program}">${f.program.toUpperCase()}</span>
         <div class="card-overlay">
           <div class="card-overlay-text">
-            ${f.self ? '<strong style="color:#14C6D8">You know this one! 😄</strong><br>' : ''}
             ${prog.label}<br>
             <a href="${f.link}" target="_blank" onclick="event.stopPropagation()">View Profile →</a>
           </div>
